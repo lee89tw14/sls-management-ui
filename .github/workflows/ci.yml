@@ -141,8 +141,8 @@ jobs:
           tags: ${{ steps.plan.outputs.tags }}
           provenance: mode=max
           sbom: true
-          cache-from: type=gha,scope=publish
-          cache-to: type=gha,mode=max,scope=publish
+          # A cached `apk upgrade` layer would ship last build's Alpine packages.
+          no-cache: true
 
       - name: Create release
         if: steps.plan.outputs.release == 'true'
